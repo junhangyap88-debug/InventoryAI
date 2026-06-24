@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Inventory Details</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+<link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet"
+href="css/style.css">
+
+</head>
+
+<body>
+<nav class="app-navbar">
+
+    <div class="app-navbar-left">
+
+        <div class="app-icon-box">
+            <i class="bi bi-eye-fill"></i>
+        </div>
+
+        <div>
+
+            <h5 class="app-title">
+                Inventory Details
+            </h5>
+
+            <small class="app-subtitle">
+                View item information
+            </small>
+
+        </div>
+
+    </div>
+
+    <a href="inventory.html" class="app-icon-box">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+
+</nav>
+
+<div class="container mt-4">
+
+<div class="card p-4">
+
+<img
+id="image"
+class="img-fluid rounded mb-4 inventory-image">
+
+<div class="text-center mb-4">
+
+    <h2 id="item_name" class="fw-bold"></h2>
+
+    <span class="badge bg-success px-3 py-2">
+        Inventory Item
+    </span>
+
+</div>
+
+<div class="inventory-details">
+
+    <div class="detail-row">
+        <div class="detail-icon bg-primary">
+            <i class="bi bi-tags-fill"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Category</small>
+            <h6 class="detail-value">
+                <span id="category"></span>
+            </h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-info">
+            <i class="bi bi-card-text"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Description</small>
+            <h6 class="detail-value">
+                <span id="description"></span>
+            </h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-success">
+            <i class="bi bi-box-seam"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Quantity</small>
+            <h6>
+                <span id="quantity"></span>
+                <span id="unit"></span>
+            </h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-warning">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Minimum Stock</small>
+            <h6 id="minimum_stock"></h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-success">
+            <i class="bi bi-currency-dollar"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Price</small>
+            <h6>
+                RM <span id="price"></span>
+            </h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-secondary">
+            <i class="bi bi-clock-fill"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Capture Time</small>
+            <h6 id="capture_time"></h6>
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-icon bg-danger">
+            <i class="bi bi-geo-alt-fill"></i>
+        </div>
+
+        <div class="detail-content">
+            <small class="detail-label">Location</small>
+            <h6 id="location_name"></h6>
+
+            <small class="text-muted">
+                <span id="latitude"></span>,
+                <span id="longitude"></span>
+            </small>
+        </div>
+    </div>
+
+</div>
+
+<button
+id="mapButton"
+class="btn btn-primary">
+
+View On Map
+
+</button>
+<div
+id="mapContainer"
+style="display:none;">
+
+<div class="card mt-3">
+
+<div class="card-header d-flex justify-content-between align-items-center">
+
+<h5 class="mb-0">
+
+    Inventory Location
+
+</h5>
+
+<button
+id="closeMapButton"
+class="btn btn-danger btn-sm">
+
+Close
+
+</button>
+
+</div>
+
+<div class="card-body">
+
+<div
+id="map"
+style="
+height:400px;
+border-radius:15px;
+">
+</div>
+
+</div>
+
+</div>
+
+</div>
+<br>
+<a
+href="inventory.html"
+class="btn btn-primary">
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+<nav class="bottom-nav">
+
+    <a href="dashboard.html" class="nav-item">
+        <i class="bi bi-house-fill"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="inventory.html" class="nav-item active">
+        <i class="bi bi-box-seam"></i>
+        <span>Inventory</span>
+    </a>
+
+    <a href="add_inventory.html" class="nav-item">
+        <i class="bi bi-plus-circle-fill"></i>
+        <span>Add</span>
+    </a>
+
+    <a href="ai_dashboard.html" class="nav-item">
+        <i class="bi bi-robot"></i>
+        <span>AI</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <i class="bi bi-person-fill"></i>
+        <span>Profile</span>
+    </a>
+
+</nav>
+
+<script src="js/view_inventory.js"></script>
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+</body>
+
+
+
+</html>
